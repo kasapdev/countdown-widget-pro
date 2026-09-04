@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="Build a live countdown to any date and generate a self-contained, embeddable HTML snippet you can paste into any page — offline, no dependencies.">
+  <title>Countdown Widget Builder — Web Utility Suite</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar container">
+    <a class="brand" href="https://github.com/kasapdev" aria-label="Back to kasapdev tools">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="13" r="8"/>
+          <path d="M12 9v4l2.5 2.5M9 1h6M12 1v3"/>
+        </svg>
+      </span>
+      <span class="col" style="gap:0">
+        <span>Countdown Widget Builder</span>
+        <span class="sub">Web Utility Suite</span>
+      </span>
+    </a>
+    <span class="spacer"></span>
+
+    <span id="statusBadge" class="badge badge--info" role="status" aria-live="polite" title="Countdown status">
+      <span class="status-dot" aria-hidden="true"></span><span id="statusText">Set a target date</span>
+    </span>
+
+    <button class="btn btn--icon" data-shortcut-help title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"/>
+      </svg>
+    </button>
+    <button class="btn btn--icon" data-theme-toggle title="Toggle theme" aria-label="Toggle theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+      </svg>
+    </button>
+  </header>
+
+  <main class="container">
+    <div class="layout rise">
+      <!-- Settings form -->
+      <section class="panel form-panel" aria-label="Countdown settings">
+        <h2 class="pane-title">Settings</h2>
+
+        <div class="field">
+          <label for="fLabel">Label</label>
+          <input type="text" id="fLabel" maxlength="60" placeholder="Product Launch" value="Product Launch">
+        </div>
+
+        <div class="row wrap gap-3">
+          <div class="field flex-1">
+            <label for="fDate">Target date</label>
+            <input type="date" id="fDate">
+          </div>
+          <div class="field flex-1">
+            <label for="fTime">Target time</label>
+            <input type="time" id="fTime" step="1">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fTimezone">Timezone</label>
+          <select id="fTimezone">
+            <option value="local">Viewer's local timezone</option>
+            <option value="utc">UTC</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fTheme">Visual theme</label>
+          <select id="fTheme">
+            <option value="aurora">Aurora (brand gradient)</option>
+            <option value="midnight">Midnight (dark solid)</option>
+            <option value="sunset">Sunset (orange/pink)</option>
+            <option value="mint">Mint (green/cyan)</option>
+            <option value="mono">Mono (grayscale)</option>
+          </select>
+        </div>
+
+        <div class="row wrap gap-3">
+          <div class="field flex-1">
+            <label for="fAccent">Accent color</label>
+            <input type="color" id="fAccent" value="#6366f1">
+          </div>
+          <div class="field flex-1">
+            <label for="fSize">Digit size</label>
+            <select id="fSize">
+              <option value="sm">Compact</option>
+              <option value="md" selected>Medium</option>
+              <option value="lg">Large</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fExpired">Message when expired</label>
+          <input type="text" id="fExpired" maxlength="80" value="It's here!">
+        </div>
+
+        <label class="check" title="Show a days/hours/minutes/seconds label under each number">
+          <span class="switch">
+            <input type="checkbox" id="fShowLabels" checked aria-label="Show unit labels">
+            <span class="track"></span><span class="thumb"></span>
+          </span>
+          <span class="secondary">Show unit labels</span>
+        </label>
+
+        <div class="row gap-2" style="margin-top:var(--space-2)">
+          <button id="btnReset" class="btn btn--sm btn--ghost">Reset</button>
+          <span class="spacer"></span>
+          <button id="btnGenerate" class="btn btn--primary" title="Generate snippet (Ctrl/Cmd+Enter)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+            Generate Snippet
+          </button>
+        </div>
+      </section>
+
+      <!-- Live preview + snippet -->
+      <section class="col gap-6">
+        <div class="panel preview-panel" aria-label="Live preview">
+          <h2 class="pane-title">Live preview</h2>
+          <div id="previewMount" class="countdown-mount"></div>
+        </div>
+
+        <div class="panel snippet-panel" aria-label="Embeddable snippet">
+          <div class="pane-head" style="padding:0 0 var(--space-4);border:none">
+            <h2 class="pane-title" style="margin:0">Embeddable snippet</h2>
+            <span id="snippetStats" class="muted pane-meta mono"></span>
+          </div>
+          <div class="output-scroll">
+            <pre id="snippetOutput" class="output-code mono" aria-live="polite" tabindex="0"></pre>
+          </div>
+          <div class="row gap-2" style="margin-top:var(--space-4)">
+            <button id="btnCopySnippet" class="btn btn--sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy snippet
+            </button>
+            <button id="btnDownloadSnippet" class="btn btn--sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              Download .html
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer container">
+    Part of the <a href="https://github.com/kasapdev">kasapdev</a> tools · MIT Licensed
+  </footer>
+
+  <!-- Shortcuts help modal -->
+  <div id="helpBackdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="row between center" style="margin-bottom:var(--space-4)">
+        <h3 id="helpTitle" style="margin:0">Keyboard shortcuts</h3>
+        <button id="helpClose" class="btn btn--icon btn--ghost" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <table class="shortcut-table">
+        <tbody id="shortcutRows"></tbody>
+      </table>
+      <p class="muted" style="margin:var(--space-4) 0 0;font-size:13px">Tip: <kbd>mod</kbd> means <kbd>Ctrl</kbd> on Windows/Linux and <kbd>⌘</kbd> on macOS.</p>
+    </div>
+  </div>
+
+  <script src="assets/js/core.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
