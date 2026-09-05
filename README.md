@@ -1,6 +1,6 @@
 # Countdown Widget Builder Pro
 
-[![CI](https://github.com/kasapdev/countdown-widget-pro/actions/workflows/ci.yml/badge.svg)](https://github.com/kasapdev/countdown-widget-pro/actions/workflows/ci.yml)
+[![CI](https://github.com/kasapdev/countdown-widget-pro/actions/workflows/ci.yml/badge.svg)](https://github.com/kasapdev/countdown-widget-pro/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Vanilla JS](https://img.shields.io/badge/Vanilla-JS-F7DF1E?logo=javascript&logoColor=black)
 
 Design a live countdown to any date and generate a self-contained, embeddable HTML snippet — no dependencies, fully offline.
 
