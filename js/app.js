@@ -230,8 +230,8 @@
       '      if(diff<=0){ expiredEl.style.display=\'\'; unitsEl.style.display=\'none\'; clearInterval(timer); }\n' +
       '      else { expiredEl.style.display=\'none\'; unitsEl.style.display=\'\'; }\n' +
       '    }\n' +
-      '    tick();\n' +
       '    var timer=setInterval(tick,1000);\n' +
+      '    tick();\n' +
       '  })();\n' +
       '  <\/script>\n' +
       '</div>';
